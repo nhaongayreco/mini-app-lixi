@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bốc Lì Xì Đầu Năm - Nhà Ở Ngay Reco</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="avatar.png">
+
+    <!-- Meta Tags cho Ảnh đại diện khi share Link (Zalo, Facebook) -->
+    <meta name="description" content="Click vào bốc thẻ Lì Xì rước lộc đầu năm tại Nhà Ở Ngay Reco nhé!">
+    <meta property="og:title" content="Bốc Lì Xì Đầu Năm - Nhà Ở Ngay Reco">
+    <meta property="og:description" content="Nhận ngay phần lộc may mắn siêu giá trị!">
+    <meta property="og:image" content="/avatar.png">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="peach-petals-container" id="petals"></div>
+
+    <!-- Trang trí bằng Vector 100% mượt nét -->
+    <div class="decorations">
+        <!-- Cành đào -->
+        <div class="decoration branch left-branch">🌸</div>
+        <div class="decoration branch right-branch">🌸</div>
+        <!-- Pháo nổ -->
+        <div class="decoration firecracker left-fc">🧨</div>
+        <div class="decoration firecracker right-fc">🧨</div>
+    </div>
+    <div class="container">
+        <!-- Logo Công ty -->
+        <img src="logo.png" alt="MKT Reco Logo" class="logo-img">
+
+        <h1 class="title">NHÀ Ở NGAY RECO<br>TRAO LỘC ĐẦU NĂM</h1>
+        <p class="subtitle">Bốc ngay một phong bao lì xì để rước lộc về nhà nhé!</p>
+
+        <!-- Thống kê số lượng Lì xì -->
+        <div id="lixiStats" class="lixi-stats" style="display: none;">
+            Còn lại: <span id="remainingCount" class="stats-highlight">--</span> / <span id="totalCount">10</span>
+        </div>
+
+        <!-- Trạng thái đang tải từ Google Sheets -->
+        <div id="loadingMessage" class="loading-message">
+            Đang tải danh sách lì xì...
+        </div>
+
+        <div class="lixi-grid" id="lixiGrid" style="display: none;">
+            <!-- Render 10 bao lì xì qua JS -->
+        </div>
+
+        <!-- Chân trang yêu thương -->
+        <div class="footer-love">From Chúa Công with love ❤️</div>
+    </div>
+
+    <!-- Modal Nhập Thông Tin -->
+    <div class="modal-overlay" id="formModal">
+        <div class="modal modal-premium">
+            <div class="modal-header-icon">🧧</div>
+            <h2 class="modal-premium-title">Nhận Lộc Đầu Năm</h2>
+            <p class="modal-subtitle">Bạn đang mở phong bao số <span id="selectedEnvDisplay"
+                    class="highlight-number"></span></p>
+            <div class="modal-input-group">
+                <input type="text" id="inputName" placeholder="Vui lòng nhập Họ và Tên" required>
+            </div>
+            <div class="modal-input-group">
+                <input type="tel" id="inputPhone" placeholder="Vui lòng nhập Số điện thoại" required>
+            </div>
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+                <button class="btn btn-close" onclick="closeFormModal()">Bốc bao khác</button>
+                <button class="btn btn-submit" id="submitBtn" onclick="submitLixi()">Mở Lì Xì</button>
+            </div>
+            <div id="formError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Modal Kết Quả -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal modal-result">
+            <h2 class="result-title">Wow một phần quà vô cùng giá trị!</h2>
+            <div class="result-amount-wrapper">
+                <div class="result-amount" id="resultAmount">50k</div>
+            </div>
+            <p class="result-message" id="resultMessage"></p>
+            <button class="btn btn-submit" style="margin-top:20px; font-size: 1.2rem; padding: 15px 30px;"
+                onclick="closeResultModal()">Cảm ơn</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="alertModal" style="z-index: 1000;">
+        <div class="modal">
+            <h2 style="color: #ff9800;">Thông báo</h2>
+            <p id="alertMessage" style="font-size: 1.1rem; margin: 20px 0;"></p>
+            <button class="btn btn-close" onclick="closeAlertModal()">Đã hiểu</button>
+        </div>
+    </div>
+
+    <!-- Âm thanh click ting ting -->
+    <!-- Sử dụng 1 âm thanh ting ting nhẹ từ soundjay (hoặc data URI) -->
+    <audio id="tingSound" src="https://www.soundjay.com/buttons/sounds/button-42.mp3" preload="auto"></audio>
+
+    <!-- Thêm ?v=2 để trình duyệt tải tệp mới nhất, bỏ qua cache -->
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
